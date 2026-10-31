@@ -18,7 +18,7 @@ if flying_time_left <= 0 then
 			local hp = ComponentGetValue2( dmgcomp, "hp" )
 			local max_hp = ComponentGetValue2( dmgcomp, "max_hp" )
 
-			EntityInflictDamage( owner, math.min( max_hp * 0.1, hp - 0.04 ), "DAMAGE_PHYSICS_HIT", "levitation cramps", "NORMAL", 0, 0, owner, x, y, 0 )
+			EntityInflictDamage( owner, math.min( max_hp * 0.05, hp - 0.04 ), "DAMAGE_PHYSICS_HIT", "levitation cramps", "NORMAL", 0, 0, owner, x, y, 0 )
 		end
 		LoadGameEffectEntityTo( owner, "mods/D2DContentPack/files/entities/misc/status_effects/effect_random_teleport_one_off.xml" )
 	end
