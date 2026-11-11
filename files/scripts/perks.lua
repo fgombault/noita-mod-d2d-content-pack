@@ -1331,6 +1331,7 @@ d2d_curses = {
 d2d_perk_reworks = {
 	{
 		id = "D2D_ALL_SEEING_EYE",
+		only_if_mod_disabled= "noita.hardmod",
 		id_vanilla = "REMOVE_FOG_OF_WAR",
 		ui_name_vanilla = "All-Seeing Eye",
 		ui_name = "$perk_d2d_all_seeing_eye_rework_name",
@@ -1357,7 +1358,7 @@ d2d_perk_reworks = {
 
 	{
 		id = "D2D_SPELL_GEMS",
-		only_if_mod_disabled = "preservation_mode",
+		only_if_mod_disabled = "noita.hardmod",
 		id_vanilla = "UNLIMITED_SPELLS",
 		ui_name_vanilla = "Unlimited Spells",
 		ui_name = "$perk_d2d_spell_gems_name",
@@ -1384,6 +1385,7 @@ d2d_perk_reworks = {
 
 	{
 		id = "D2D_TINKER_WITH_WANDS_MORE",
+		only_if_mod_disabled= "noita.hardmod",
 		id_vanilla = "EDIT_WANDS_EVERYWHERE",
 		ui_name_vanilla = "Tinker With Wands Everywhere",
 		ui_name = "$perk_d2d_tinker_rework_name",
@@ -1412,6 +1414,7 @@ d2d_perk_reworks = {
 
 	{
 		id = "D2D_SUMMON_TOOLBOX",
+		only_if_mod_disabled= "noita.hardmod",
 		id_vanilla = "EXTRA_MANA,GKBRKN_UPGRADE_WAND",
 		ui_name_vanilla = "High Mana, Low Capacity",
 		ui_name = "$perk_d2d_summon_toolbox_name",
@@ -1444,6 +1447,7 @@ d2d_perk_reworks = {
 
 	{
 		id = "D2D_PROMOTE_RANDOM_SPELL",
+		only_if_mod_disabled= "noita.hardmod",
 		id_vanilla = "ALWAYS_CAST",
 		ui_name_vanilla = "Always Cast",
 		ui_name = "$perk_d2d_promote_random_spell_name",
@@ -1620,7 +1624,9 @@ end
 if ( perk_list ~= nil ) then
 	for k, v in pairs( d2d_perk_reworks )do
 		if not HasSettingFlag( v.id .. "_disabled" ) then
-			if not v.source_mod_id then
+			if not v.source_mod_id
+			and ( not v.only_if_mod_disabled
+			or not ModIsEnabled( v.only_if_mod_disabled ) ) then
 				table.insert( perk_list, v )
 
 				dofile_once( "mods/D2DContentPack/files/scripts/d2d_utils.lua" )

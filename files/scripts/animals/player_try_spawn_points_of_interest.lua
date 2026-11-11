@@ -22,12 +22,12 @@ function try_trigger_recent_update_message()
     GameAddFlagRun( "d2d_poi_recent_update_message_displayed" )
 
     -- remove the previous flag since it is no longer used
-    RemoveFlagPersistent( "d2d_update_msg_beacons" )
+    RemoveFlagPersistent( "d2d_update_msg_261011" )
 
     -- this print was added on 11 oct 2026
-    if not HasFlagPersistent( "d2d_update_msg_261011" ) then
-        EntityLoad( "mods/D2DContentPack/files/entities/items/pickup/books/book_update_261011.xml", 676, -124 )
-        AddFlagPersistent( "d2d_update_msg_261011" )
+    if not HasFlagPersistent( "d2d_update_msg_261112" ) then
+        EntityLoad( "mods/D2DContentPack/files/entities/items/pickup/books/book_d2d_update.xml", 676, -124 )
+        AddFlagPersistent( "d2d_update_msg_261112" )
     end
 end
 
