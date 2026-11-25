@@ -57,6 +57,10 @@ elseif is_fly_pressed and frames_in_air == 1 and is_slotted_in_wand() then
 
     if marker_id ~= nil and marker_id ~= -1 then
         EntitySetTransform( marker_id, x, y )
+        local velo_comp = EntityGetFirstComponentIncludingDisabled( owner, "VelocityComponent" )
+        if velo_comp ~= nil then
+            ComponentSetValue2( velo_comp, "mVelocity", 0, 0 )
+        end
     else
         marker_id = EntityLoad( "mods/D2DContentPack/files/entities/projectiles/deck/rewind_marker.xml", x, y )
         set_internal_int( owner, "rewind_marker_id", marker_id )

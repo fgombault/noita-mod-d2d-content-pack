@@ -1629,7 +1629,7 @@ if ( perk_list ~= nil ) then
 		if not HasSettingFlag( v.id .. "_disabled" ) then
 			if not v.source_mod_id
 			and ( not v.only_if_mod_disabled
-			or not ModIsEnabled( v.only_if_mod_disabled ) ) then
+			or not ModIsEnabled( v.only_if_mod_disabled or "" ) ) then
 				table.insert( perk_list, v )
 
 				dofile_once( "mods/D2DContentPack/files/scripts/d2d_utils.lua" )
@@ -1638,7 +1638,7 @@ if ( perk_list ~= nil ) then
 					hide_perk( perk_id )
 				end
 
-			elseif ModIsEnabled( v.source_mod_id ) or ModSettingGet( "D2DContentPack.always_spawn_mod_reworks" ) then
+			elseif ModIsEnabled( v.source_mod_id or "" ) or ModSettingGet( "D2DContentPack.always_spawn_mod_reworks" ) then
 				table.insert( perk_list, v )
 				hide_perk( v.id_vanilla )
 			end

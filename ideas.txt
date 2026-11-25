@@ -38,7 +38,7 @@ WE POST NEW IDEAS (and to-do...) AT THE TOP NOW
 
 [x] Big Shot: replace current functionality with "Deals +10% damage for every second since this spell's last use (max. +300%)".
 
-[ ] Velkoz Q: spell that splits in two when the fire button is released (or make this a modifier so it works for any spell)
+[-] Velkoz Q: spell that splits in two when the fire button is released (or make this a modifier so it works for any spell)
 
 [ ] exclude brickwork from The Floor Is Lava (also outside of HMs)
 

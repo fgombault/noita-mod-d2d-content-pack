@@ -8,10 +8,12 @@ local p_max_hp = ComponentGetValue2( p_dcomp, "max_hp" )
 
 for i,proj_id in ipairs( EntityGetInRadiusWithTag( x, y, 20, "projectile" ) ) do
 	local proj_comp = EntityGetFirstComponentIncludingDisabled( proj_id, "ProjectileComponent" )
+	if not proj_comp then return end
+
 	local proj_source = ComponentGetValue2( proj_comp, "mWhoShot" )
 
 	-- only heal the player if the projectile isn't theirs
-	if proj_source ~= get_player() then
+	if not EntityHasTag( proj_source, "player_unit" ) then
 
 		-- determine heal ratio based on the projectile's velocity
 		local proj_velocity = ComponentGetValue2( proj_comp, "speed_min" ) -- default value, just in case
