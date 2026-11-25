@@ -21,6 +21,7 @@ d2d_actions = {
 	    type 		        = ACTION_TYPE_MODIFIER,
 		spawn_level         = "0,1,2,3,4,5,6",
 		spawn_probability   = "0.4,0.6,0.8,0.9,0.8,0.7,0.6",
+		only_if_mod_disabled= "noita.hardmod",
 	    price               = 240,
 	    mana                = 1,
 	    action              = function()

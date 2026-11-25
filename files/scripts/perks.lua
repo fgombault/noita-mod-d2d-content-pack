@@ -4,6 +4,7 @@ d2d_perks = {
 
 	{
 		id = "D2D_RING_OF_RETURNING",
+		only_if_mod_disabled = "noita.hardmod",
 		ui_name = "$perk_d2d_ring_of_returning_name",
 		ui_description = "$perk_d2d_ring_of_returning_desc",
 		ui_icon = "mods/D2DContentPack/files/gfx/ui_gfx/perks/ring_of_returning_016.png",
@@ -21,6 +22,7 @@ d2d_perks = {
 
 	{
 		id = "D2D_TIME_TRIAL",
+		only_if_mod_disabled = "noita.hardmod",
 		ui_name = "$perk_d2d_time_trial_name",
 		ui_description = "$perk_d2d_time_trial_desc",
 		ui_icon = "mods/D2DContentPack/files/gfx/ui_gfx/perks/time_trial_016.png",
@@ -91,6 +93,7 @@ d2d_perks = {
 
 	{
 		id = "D2D_GLASS_HEART",
+		only_if_mod_disabled = "noita.hardmod",
 		ui_name = "$perk_d2d_glass_heart_name",
 		ui_description = "$perk_d2d_glass_heart_desc",
 		ui_icon = "mods/D2DContentPack/files/gfx/ui_gfx/perks/glass_heart_016.png",
