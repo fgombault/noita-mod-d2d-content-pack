@@ -3106,6 +3106,46 @@ if actions ~= nil and ModSettingGet( "D2DContentPack.nerf_greek_spells" ) then
 	    	never_unlimited = true,
 	    },
 
+	    ["OAKEN_PI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_KAPPA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_ETA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_XI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_PSI"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_IOTA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_THETA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
+	    ["OAKEN_LAMBDA"] = {
+	    	max_uses = 30,
+	    	never_unlimited = true,
+	    },
+
 	    ["APOTHEOSIS_KAPPA"] = {
 	    	max_uses = 30,
 	    	never_unlimited = true,
