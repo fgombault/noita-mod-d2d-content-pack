@@ -11,6 +11,25 @@ function RemoveSettingFlag(name)
     ModSettingRemove(name)
 end
 
+function WeightProbabilities(prob_string)
+	-- input is a comma-separated string like "0.4,0.6,0.8,0.9,0.8,0.7,0.6",
+	-- output is also comma-separated string, but every element has been multiplied by prob_weight
+
+	local prob_weight = ModSettingGet("D2DContentPack.spells_prob_weight")
+	if (prob_weight == nil) then prob_weight = 1 end
+
+	local probs = split_string(prob_string, ',')
+
+	local new_probs = {}
+
+	for i, prob in ipairs(probs) do
+		new_probs[i] = prob * prob_weight
+	end
+
+	return table.concat(new_probs, ',')
+
+end
+
 d2d_actions = {
     {
 	    id                  = "D2D_OVERCLOCK",
@@ -2844,6 +2863,10 @@ d2d_actions = {
 if actions ~= nil then
 	for k, v in pairs( d2d_actions ) do
 		if not HasSettingFlag( v.id.."_disabled" ) then
+			-- Ajust probabilities
+			if v.spawn_probability ~= nil then
+				v.spawn_probability = WeightProbabilities( v.spawn_probability )
+			end
 			if v.only_if_mod_enabled then
 	            local mods = split_string( v.only_if_mod_enabled, '|' )
 	            local add_to_table = false
