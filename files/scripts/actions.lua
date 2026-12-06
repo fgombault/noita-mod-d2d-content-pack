@@ -2019,7 +2019,13 @@ d2d_actions = {
 		action 		        = function()
 								if reflecting then return end
 
+								local card_lookahead = 1
+
 								local next_card = deck[1]
+								while ( ( #deck >= card_lookahead ) and (next_card.id == "D2D_RECYCLE") ) do 
+									card_lookahead = card_lookahead + 1
+									next_card = deck[card_lookahead]
+								end
 								if next_card and next_card.uses_remaining > 0 then
 
 									-- prevent the spell from gaining more uses than it had
