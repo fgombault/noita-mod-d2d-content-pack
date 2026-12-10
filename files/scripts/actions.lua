@@ -15,7 +15,7 @@ function WeightProbabilities(prob_string)
 	-- input is a comma-separated string like "0.4,0.6,0.8,0.9,0.8,0.7,0.6",
 	-- output is also comma-separated string, but every element has been multiplied by prob_weight
 
-	local prob_weight = ModSettingGet("D2DContentPack.spells_prob_weight")
+	local prob_weight = ModSettingGet("D2DContentPack.spells_prob_weight") / 100
 	if (prob_weight == nil) then prob_weight = 1 end
 
 	local probs = split_string(prob_string, ',')
