@@ -2041,7 +2041,7 @@ d2d_actions = {
 								local card_lookahead = 1
 
 								local next_card = deck[1]
-								while ( ( #deck >= card_lookahead ) and (next_card.id == "D2D_RECYCLE") ) do 
+								while ( ( #deck >= card_lookahead ) and (next_card.id == "D2D_RECYCLE" or next_card.id == "D2D_RECYCLE_PLUS") ) do 
 									card_lookahead = card_lookahead + 1
 									next_card = deck[card_lookahead]
 								end
@@ -2089,7 +2089,13 @@ d2d_actions = {
 
 								if reflecting then return end
 
+								local card_lookahead = 1
+
 								local next_card = deck[1]
+								while ( ( #deck >= card_lookahead ) and (next_card.id == "D2D_RECYCLE" or next_card.id == "D2D_RECYCLE_PLUS") ) do 
+									card_lookahead = card_lookahead + 1
+									next_card = deck[card_lookahead]
+								end
 								if next_card and next_card.uses_remaining > 0 then
 
 									-- prevent the spell from gaining more uses than it had
